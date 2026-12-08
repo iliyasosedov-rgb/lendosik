@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ИнфоСтарт — курс по созданию инфобизнеса</title>
+    <meta name="description" content="Практическая программа для тех, кто хочет разобраться в создании онлайн-курсов, обучающих материалов и других цифровых продуктов.">
+    <style>
+        :root {
+            --bg-main: #0B1020;
+            --bg-card: #151D35;
+            --accent: #8B5CF6;
+            --accent-light: #A78BFA;
+            --text-main: #FFFFFF;
+            --text-muted: #CBD5E1;
+            --text-sub: #94A3B8;
+            --border-color: rgba(139, 92, 246, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(11, 16, 32, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--accent-light);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 22px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .btn-primary:hover {
+            background-color: #7c3aed;
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background-color: rgba(139, 92, 246, 0.05);
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .burger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background-color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--accent-light);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.125rem;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .hero-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+        }
+
+        .hero-feature-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+        }
+
+        .hero-feature-item p {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            margin: 0;
+        }
+
+        .hero-visual {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .visual-card-mock {
+            background: rgba(11, 16, 32, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .visual-card-mock:last-child {
+            margin-bottom: 0;
+        }
+
+        .mock-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--accent);
+        }
+
+        .mock-text h5 {
+            font-size: 0.95rem;
+            margin-bottom: 2px;
+        }
+
+        .mock-text span {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+        }
+
+        /* General Section Styles */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--accent-light);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Program Section */
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .program-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+            transition: var(--transition);
+        }
+
+        .program-card:hover {
+            border-color: var(--border-color);
+        }
+
+        .program-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .program-content h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .program-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .program-details li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .program-details li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 5px;
+            height: 5px;
+            background-color: var(--accent-light);
+            border-radius: 50%;
+        }
+
+        /* Author Section */
+        .author-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .author-photo-placeholder {
+            width: 100%;
+            height: 350px;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(11, 16, 32, 0.8));
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+            border: 1px dashed var(--border-color);
+            color: var(--text-sub);
+            font-size: 0.9rem;
+        }
+
+        .author-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: 15px;
+        }
+
+        .author-info p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .author-placeholders {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+
+        .placeholder-tag {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            color: var(--text-sub);
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .pricing-desc {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            min-height: 40px;
+        }
+
+        .price {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pricing-features {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+            flex-grow: 1;
+        }
+
+        .pricing-features li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: "✓";
+            color: var(--accent-light);
+            font-weight: 700;
+        }
+
+        /* Form Section */
+        .form-section-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: rgba(11, 16, 32, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.2);
+        }
+
+        .form-select option {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-top: 15px;
+        }
+
+        .form-success-msg {
+            display: none;
+            background: rgba(34, 197, 94, 0.1);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+            padding: 15px;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.95ln;
+        }
+
+        /* Contacts Section */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            padding: 30px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .contact-card:hover {
+            border-color: var(--accent);
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--accent-light);
+        }
+
+        .contact-card h3 {
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-card span, .contact-card a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .contact-card a:hover {
+            color: var(--accent-light);
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(7, 10, 20, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            gap: 40px;
+        }
+
+        .footer-col p {
+            color: var(--text-sub);
+            font-size: 0.9rem;
+            margin-top: 10px;
+            max-width: 300px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+            text-align: center;
+            color: var(--text-sub);
+            font-size: 0.85rem;
+        }
+
+        /* Media Queries */
+        @media (max-width: 1024px) {
+            .hero-grid, .author-card {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .features-grid, .pricing-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .contacts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--bg-main);
+                flex-direction: column;
+                justify-content: center;
+                transition: var(--transition);
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-features {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .features-grid, .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .program-card {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .program-details {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            * {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Раздел 1. Шапка сайта -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                ИнфоСтарт
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#about" class="nav-link">О курсе</a>
+                <a href="#program" class="nav-link">Программа</a>
+                <a href="#author" class="nav-link">Об авторе</a>
+                <a href="#pricing" class="nav-link">Тарифы</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+            <a href="#order" class="btn btn-primary" id="headerOrderBtn">Записаться</a>
+            <button class="burger" id="burgerBtn" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Раздел 2. Главный экран — Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-text-content">
+                        <div class="badge">ОНЛАЙН-КУРС ДЛЯ НАЧИНАЮЩИХ</div>
+                        <h1>Создай свой инфобизнес с нуля</h1>
+                        <p>Научись превращать знания и опыт в информационный продукт, находить свою аудиторию и выстраивать систему продвижения и продаж.</p>
+                        <p style="font-size: 0.95rem; margin-bottom: 30px; color: var(--text-sub);">Практическая программа для тех, кто хочет разобраться в создании онлайн-курсов, обучающих материалов и других цифровых продуктов.</p>
+                        <div class="hero-buttons">
+                            <a href="#pricing" class="btn btn-primary">Выбрать программу</a>
+                            <a href="#program" class="btn btn-outline">Изучить программу</a>
+                        </div>
+                        <div class="hero-features">
+                            <div class="hero-feature-item">
+                                <h4>Пошаговая программа</h4>
+                                <p>Логичные этапы обучения</p>
+                            </div>
+                            <div class="hero-feature-item">
+                                <h4>Практические задания</h4>
+                                <p>Закрепление на практике</p>
+                            </div>
+                            <div class="hero-feature-item">
+                                <h4>Удобный темп</h4>
+                                <p>Обучение в своем ритме</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="visual-card-mock">
+                            <div class="mock-dot"></div>
+                            <div class="mock-text">
+                                <h5>Шаг 1: Идея и Аудитория</h5>
+                                <span>Определение ниши и потребностей</span>
+                            </div>
+                        </div>
+                        <div class="visual-card-mock">
+                            <div class="mock-dot" style="background: var(--accent-light);"></div>
+                            <div class="mock-text">
+                                <h5>Шаг 2: Создание продукта</h5>
+                                <span>Структура и подготовка материалов</span>
+                            </div>
+                        </div>
+                        <div class="visual-card-mock">
+                            <div class="mock-dot" style="background: #6366f1;"></div>
+                            <div class="mock-text">
+                                <h5>Шаг 3: Продвижение и Продажи</h5>
+                                <span>Выстраивание пути клиента</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 3. Описание курса и преимущества -->
+        <section id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>От идеи до собственного информационного продукта</h2>
+                    <p>ИнфоСтарт — обучающая программа для тех, кто хочет системно подойти к созданию и развитию своего информационного продукта. Ты познакомишься с основными этапами работы: от определения аудитории и разработки предложения до продвижения и организации продаж.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                        </div>
+                        <h3>Найди свою идею</h3>
+                        <p>Разберись, какие знания и навыки можно превратить в полезный продукт и для какой аудитории он может быть востребован.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        </div>
+                        <h3>Создай продукт</h3>
+                        <p>Изучи принципы разработки структуры курса, подготовки материалов и формирования понятного предложения для клиентов.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Привлекай аудиторию</h3>
+                        <p>Познакомься с контент-маркетингом, позиционированием, каналами продвижения и способами привлечения потенциальных клиентов.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Разберись в продажах</h3>
+                        <p>Научись выстраивать путь клиента от первого знакомства с продуктом до заявки и покупки.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 4. Программа обучения -->
+        <section id="program" style="background-color: rgba(21, 29, 53, 0.3);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Пять шагов к запуску своего инфопродукта</h2>
+                    <p>Последовательно разбираем ключевые этапы: от идеи до продвижения и продаж.</p>
+                </div>
+                <div class="program-list">
+                    <div class="program-card">
+                        <div class="program-number">01</div>
+                        <div class="program-content" style="width: 100%;">
+                            <h3>Ниша и целевая аудитория</h3>
+                            <ul class="program-details">
+                                <li>Определение собственных компетенций и сильных сторон.</li>
+                                <li>Поиск потенциальной аудитории.</li>
+                                <li>Анализ проблем и потребностей клиентов.</li>
+                                <li>Формирование идеи информационного продукта.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-number">02</div>
+                        <div class="program-content" style="width: 100%;">
+                            <h3>Создание информационного продукта</h3>
+                            <ul class="program-details">
+                                <li>Выбор подходящего формата: курс, гайд, интенсив или консультационная программа.</li>
+                                <li>Разработка структуры обучения.</li>
+                                <li>Подготовка материалов и практических заданий.</li>
+                                <li>Формирование ценности продукта.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-number">03</div>
+                        <div class="program-content" style="width: 100%;">
+                            <h3>Упаковка и позиционирование</h3>
+                            <ul class="program-details">
+                                <li>Формулировка предложения для аудитории.</li>
+                                <li>Создание понятного описания продукта.</li>
+                                <li>Основы позиционирования эксперта.</li>
+                                <li>Подготовка структуры посадочной страницы.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-number">04</div>
+                        <div class="program-content" style="width: 100%;">
+                            <h3>Продвижение и контент</h3>
+                            <ul class="program-details">
+                                <li>Основы контент-маркетинга.</li>
+                                <li>Создание полезного контента для целевой аудитории.</li>
+                                <li>Выбор подходящих каналов продвижения.</li>
+                                <li>Разработка базового плана публикаций.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="program-card">
+                        <div class="program-number">05</div>
+                        <div class="program-content" style="width: 100%;">
+                            <h3>Продажи и развитие</h3>
+                            <ul class="program-details">
+                                <li>Структура пути клиента.</li>
+                                <li>Основы подготовки продающего предложения.</li>
+                                <li>Работа с заявками и вопросами потенциальных клиентов.</li>
+                                <li>Анализ результатов и поиск направлений для улучшения продукта.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 5. Об авторе курса -->
+        <section id="author">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Давай знакомиться</h2>
+                </div>
+                <div class="author-card">
+                    <div class="author-photo-placeholder">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px; opacity: 0.5;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        <span>[Место для фото автора]</span>
+                    </div>
+                    <div class="author-info">
+                        <h3>[Ваше имя]</h3>
+                        <p>Я создал(а) программу «ИнфоСтарт», чтобы собрать в одной последовательной системе основные этапы работы над информационным продуктом: от идеи и разработки содержания до продвижения и продаж.</p>
+                        <p>Моя цель — помочь начинающим предпринимателям, блогерам и экспертам лучше разобраться в принципах инфобизнеса и получить понятный план дальнейших действий.</p>
+                        <div class="author-placeholders">
+                            <span class="placeholder-tag">[Ваш опыт и специализация]</span>
+                            <span class="placeholder-tag">[Ваш подход к обучению]</span>
+                            <span class="placeholder-tag">[Ссылки на профессиональные ресурсы]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 6. Тарифы -->
+        <section id="pricing" style="background-color: rgba(21, 29, 53, 0.3);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Выбери свой формат обучения</h2>
+                    <p>Сравни варианты участия и выбери тот, который подходит тебе по наполнению и формату работы.</p>
+                </div>
+                <div class="pricing-grid">
+                    <div class="pricing-card">
+                        <h3>Старт</h3>
+                        <p class="pricing-desc">Базовый формат для знакомства с основами инфобизнеса.</p>
+                        <div class="price">[Укажите цену]</div>
+                        <ul class="pricing-features">
+                            <li>Доступ к основной программе обучения</li>
+                            <li>Пять учебных модулей</li>
+                            <li>Практические задания</li>
+                            <li>Материалы для самостоятельной работы</li>
+                        </ul>
+                        <button class="btn btn-outline select-tariff-btn" data-tariff="Старт">Выбрать Старт</button>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3>Практика</h3>
+                        <p class="pricing-desc">Расширенный формат для тех, кто хочет уделить больше внимания работе над собственным продуктом.</p>
+                        <div class="price">[Укажите цену]</div>
+                        <ul class="pricing-features">
+                            <li>Всё, что входит в тариф «Старт»</li>
+                            <li>Дополнительные практические материалы</li>
+                            <li>Шаблоны для планирования продукта</li>
+                            <li>Дополнительные упражнения по упаковке</li>
+                        </ul>
+                        <button class="btn btn-primary select-tariff-btn" data-tariff="Практика">Выбрать Практику</button>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Наставничество</h3>
+                        <p class="pricing-desc">Формат с дополнительной поддержкой автора, если такая услуга предусмотрена.</p>
+                        <div class="price">[Укажите цену]</div>
+                        <ul class="pricing-features">
+                            <li>Всё, что входит в тариф «Практика»</li>
+                            <li>Дополнительные материалы или разборы</li>
+                            <li>Возможность обратной связи</li>
+                            <li>Гибкие условия взаимодействия</li>
+                        </ul>
+                        <button class="btn btn-outline select-tariff-btn" data-tariff="Наставничество">Выбрать Наставничество</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 7. Форма заявки -->
+        <section id="order">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Начни свой путь в инфобизнесе</h2>
+                    <p>Оставь заявку, чтобы обозначить интерес к программе обучения.</p>
+                </div>
+                <div class="form-section-container">
+                    <div class="form-success-msg" id="formSuccessMsg" aria-live="polite">
+                        Спасибо! Ваша заявка успешно отправлена в демонстрационном режиме. Данные не передавались на сервер.
+                    </div>
+                    <form id="orderForm" novalidate>
+                        <div class="form-group">
+                            <label class="form-label" for="userName">Имя *</label>
+                            <input type="text" id="userName" class="form-input" placeholder="Как к тебе обращаться?" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="userEmail">Электронная почта *</label>
+                            <input type="email" id="userEmail" class="form-input" placeholder="example@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="userTariff">Выбор тарифа *</label>
+                            <select id="userTariff" class="form-select" required>
+                                <option value="" disabled selected>Выберите тариф</option>
+                                <option value="Старт">Старт</option>
+                                <option value="Практика">Практика</option>
+                                <option value="Наставничество">Наставничество</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Отправить заявку</button>
+                        <p class="form-note">Демонстрационная форма. Данные не отправляются на сервер.</p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел 8. Контакты -->
+        <section id="contacts" style="background-color: rgba(21, 29, 53, 0.3);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Остались вопросы?</h2>
+                    <p>Если хочешь узнать больше о программе, уточнить содержание курса или обсудить формат обучения, воспользуйся контактами автора.</p>
+                </div>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </div>
+                        <h3>Электронная почта</h3>
+                        <span>[Ваш email]</span>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.198 2.433a2.242 2.242 0 0 0-1.022.215l-18.5 8.5a2.25 2.25 0 0 0 .142 4.145l4.5 1.5 1.75 5.5a1.25 1.25 0 0 0 2.055.45l2.75-2.75 5.5 4.125a2.25 2.25 0 0 0 3.5-1.625l2.5-17.5a2.25 2.25 0 0 0-2.175-2.54z"/></svg>
+                        </div>
+                        <h3>Telegram</h3>
+                        <span>[Ваша ссылка на Telegram]</span>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                        </div>
+                        <h3>Социальная сеть</h3>
+                        <span>[Ваша ссылка на профиль]</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Раздел 9. Подвал сайта -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <a href="#" class="logo">
+                        <div class="logo-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        ИнфоСтарт
+                    </a>
+                    <p>Обучение созданию и продвижению информационных продуктов.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#about">О курсе</a>
+                    <a href="#program">Программа</a>
+                    <a href="#author">Об авторе</a>
+                    <a href="#pricing">Тарифы</a>
+                    <a href="#contacts">Контакты</a>
+                </div>
+                <div class="footer-col">
+                    <span style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600; display: block; margin-bottom: 5px;">Контакты</span>
+                    <span style="color: var(--text-sub); font-size: 0.9rem; display: block;">[Ваш email]</span>
+                    <span style="color: var(--text-sub); font-size: 0.9rem; display: block;">[Ваша ссылка на Telegram]</span>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="currentYear"></span> ИнфоСтарт. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript логика -->
+    <script>
+        // Автоматическое обновление года в подвале
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // Мобильное меню (Burger)
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navMenu = document.getElementById('navMenu');
+
+        burgerBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Закрытие мобильного меню при клике на ссылки
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Интерактивность кнопок выбора тарифа: прокрутка к форме и выбор тарифа
+        const tariffSelect = document.getElementById('userTariff');
+        document.querySelectorAll('.select-tariff-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const tariffName = e.target.getAttribute('data-tariff');
+                if (tariffName) {
+                    tariffSelect.value = tariffName;
+                }
+                document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Обработка демонстрационной формы заявки
+        const orderForm = document.getElementById('orderForm');
+        const formSuccessMsg = document.getElementById('formSuccessMsg');
+
+        orderForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('userName');
+            const emailInput = document.getElementById('userEmail');
+
+            // Простая валидация полей
+            if (!nameInput.value.trim() || !emailInput.value.trim() || !tariffSelect.value) {
+                alert('Пожалуйста, заполните все обязательные поля формы.');
+                return;
+            }
+
+            // Показ сообщения об успешной демонстрационной отправке
+            formSuccessMsg.style.display = 'block';
+            
+            // Сброс формы через небольшую паузу для удобства повторного использования
+            setTimeout(() => {
+                orderForm.reset();
+            }, 500);
+        });
+    </script>
+</body>
+</html>

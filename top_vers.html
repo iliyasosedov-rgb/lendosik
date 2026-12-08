@@ -169,10 +169,14 @@
             position: relative;
         }
 
+        .hero > .container {
+            width: 100%;
+        }
+
         .hero-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 50px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: clamp(24px, 4vw, 50px);
             align-items: center;
         }
 
@@ -203,6 +207,7 @@
 
         .hero-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 15px;
             margin-bottom: 50px;
         }
@@ -227,6 +232,9 @@
         }
 
         .hero-visual {
+            width: 100%;
+            max-width: 520px;
+            justify-self: center;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
@@ -248,8 +256,7 @@
         .hero-image {
             display: block;
             width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
+            height: auto;
         }
 
         /* General Section Styles */
@@ -326,7 +333,7 @@
         }
 
         .program-showcase {
-            max-width: 900px;
+            max-width: 520px;
             margin: 0 auto 30px;
             overflow: hidden;
             border-radius: var(--radius-lg);
@@ -338,8 +345,7 @@
         .program-showcase img {
             display: block;
             width: 100%;
-            aspect-ratio: 1.95 / 1;
-            object-fit: cover;
+            height: auto;
         }
 
         .program-card {
@@ -674,7 +680,7 @@
 
         /* Media Queries */
         @media (max-width: 1024px) {
-            .hero-grid, .author-card {
+            .author-card {
                 grid-template-columns: 1fr;
                 gap: 40px;
             }
@@ -712,12 +718,8 @@
                 font-size: 2.25rem;
             }
 
-            .hero-image {
-                aspect-ratio: 4 / 3;
-            }
-
-            .program-showcase img {
-                aspect-ratio: 4 / 3;
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
             }
 
             .hero-features {

@@ -230,41 +230,26 @@
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-lg);
-            padding: 40px;
             position: relative;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            isolation: isolate;
         }
 
-        .visual-card-mock {
-            background: rgba(11, 16, 32, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 20px;
-            border-radius: var(--radius-md);
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
+        .hero-visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 58%, rgba(11, 16, 32, 0.5));
+            pointer-events: none;
+            z-index: 1;
         }
 
-        .visual-card-mock:last-child {
-            margin-bottom: 0;
-        }
-
-        .mock-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background-color: var(--accent);
-        }
-
-        .mock-text h5 {
-            font-size: 0.95rem;
-            margin-bottom: 2px;
-        }
-
-        .mock-text span {
-            font-size: 0.8rem;
-            color: var(--text-sub);
+        .hero-image {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
         }
 
         /* General Section Styles */
@@ -340,6 +325,23 @@
             margin: 0 auto;
         }
 
+        .program-showcase {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            overflow: hidden;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            background: var(--bg-card);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+
+        .program-showcase img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 1.95 / 1;
+            object-fit: cover;
+        }
+
         .program-card {
             background-color: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -405,20 +407,15 @@
             margin: 0 auto;
         }
 
-        .author-photo-placeholder {
+        .author-photo {
             width: 100%;
             height: 350px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(11, 16, 32, 0.8));
             border-radius: var(--radius-md);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-            border: 1px dashed var(--border-color);
-            color: var(--text-sub);
-            font-size: 0.9rem;
+            display: block;
+            object-fit: cover;
+            object-position: center 24%;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 16px 35px rgba(0, 0, 0, 0.28);
         }
 
         .author-info h3 {
@@ -715,6 +712,14 @@
                 font-size: 2.25rem;
             }
 
+            .hero-image {
+                aspect-ratio: 4 / 3;
+            }
+
+            .program-showcase img {
+                aspect-ratio: 4 / 3;
+            }
+
             .hero-features {
                 grid-template-columns: 1fr;
                 gap: 15px;
@@ -806,27 +811,7 @@
                         </div>
                     </div>
                     <div class="hero-visual">
-                        <div class="visual-card-mock">
-                            <div class="mock-dot"></div>
-                            <div class="mock-text">
-                                <h5>Шаг 1: Идея и Аудитория</h5>
-                                <span>Определение ниши и потребностей</span>
-                            </div>
-                        </div>
-                        <div class="visual-card-mock">
-                            <div class="mock-dot" style="background: var(--accent-light);"></div>
-                            <div class="mock-text">
-                                <h5>Шаг 2: Создание продукта</h5>
-                                <span>Структура и подготовка материалов</span>
-                            </div>
-                        </div>
-                        <div class="visual-card-mock">
-                            <div class="mock-dot" style="background: #6366f1;"></div>
-                            <div class="mock-text">
-                                <h5>Шаг 3: Продвижение и Продажи</h5>
-                                <span>Выстраивание пути клиента</span>
-                            </div>
-                        </div>
+                        <img class="hero-image" src="assets/images/infostart-hero.png" alt="Путь от идеи до запуска образовательного продукта" width="1672" height="941" fetchpriority="high" decoding="async">
                     </div>
                 </div>
             </div>
@@ -879,6 +864,9 @@
                     <h2>Пять шагов к запуску своего инфопродукта</h2>
                     <p>Последовательно разбираем ключевые этапы: от идеи до продвижения и продаж.</p>
                 </div>
+                <figure class="program-showcase">
+                    <img src="assets/images/infostart-program.png" alt="Пять этапов создания и развития инфопродукта" width="1752" height="897" loading="lazy" decoding="async">
+                </figure>
                 <div class="program-list">
                     <div class="program-card">
                         <div class="program-number">01</div>
@@ -951,10 +939,7 @@
                     <h2>Давай знакомиться</h2>
                 </div>
                 <div class="author-card">
-                    <div class="author-photo-placeholder">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 10px; opacity: 0.5;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span>[Место для фото автора]</span>
-                    </div>
+                    <img class="author-photo" src="assets/images/infostart-author.png" alt="Автор курса ИнфоСтарт" width="1086" height="1449" loading="lazy" decoding="async">
                     <div class="author-info">
                         <h3>[Ваше имя]</h3>
                         <p>Я создал(а) программу «ИнфоСтарт», чтобы собрать в одной последовательной системе основные этапы работы над информационным продуктом: от идеи и разработки содержания до продвижения и продаж.</p>
